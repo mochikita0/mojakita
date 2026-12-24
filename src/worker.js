@@ -1,5 +1,7 @@
-// Google Tag Manager (container ID: GTM-KRJRRK57; GA4 measurement ID: G-4L9JMPPCV1)
-const GOOGLE_TAG = `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KRJRRK57"></script><script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());</script>`;
+// Google Tag Manager (container ID: GTM-KRJRRK57) — installed site-wide via this Worker.
+// GA4 is measured through GTM only; no direct GA tag (avoids double counting).
+const GOOGLE_TAG = `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KRJRRK57');</script>`;
+const GOOGLE_TAG_NOSCRIPT = `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KRJRRK57" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`;
 
 // Cloudflare Web Analytics
 const CLOUDFLARE_WEB_ANALYTICS = `<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0c9f0d30d24c4adbb5b9aa4e97aecc67"}'></script><!-- End Cloudflare Web Analytics -->`;
@@ -51,6 +53,7 @@ export default {
       })
       .on("body", {
         element(element) {
+          element.prepend(GOOGLE_TAG_NOSCRIPT, { html: true });
           element.append(CLOUDFLARE_WEB_ANALYTICS, { html: true });
         },
       })
