@@ -638,10 +638,11 @@ function showResult(){var r=ROLES[current.roleKey],w=current.work;
   ["rakutenBooks","楽天ブックスで見る"],["rakutenKobo","楽天Koboで読む"]];
  var buys=buyDefs.filter(function(d){var l=w.links&&w.links[d[0]];
    return l&&l.verified&&l.url&&l.available!==false})
-  .map(function(d){return'<a class="ghost-btn cc-buy" data-service="'+d[0]+'" href="'
+  .map(function(d){return'<a class="buy-btn cc-buy" data-service="'+d[0]+'" href="'
    +escC(w.links[d[0]].url)+'" target="_blank" rel="noopener sponsored">'+d[1]+"</a>"}).join("");
- var buyHTML=buys?'<p class="pr-note">広告・PR ※購入リンクはアフィリエイトリンクを含みます</p>'
-  +'<div class="buy-btns">'+buys+"</div>":"";
+ var buyHTML=buys?'<div class="buy-box"><p class="buy-title">この漫画を読む</p>'
+  +'<p class="pr-note">広告・PR ※Amazonアソシエイト・楽天アフィリエイトのリンクを含みます</p>'
+  +'<div class="buy-btns">'+buys+"</div></div>":"";
  resultEl.innerHTML=
   '<p class="lead">今日のあなたにおすすめの一冊！</p>'+
   '<div class="fortune-row"><span class="fortune'+(current.roleKey==="pinzoro"?" gold-text":"")+'">'+r.fortune+"</span>"+
@@ -656,11 +657,10 @@ function showResult(){var r=ROLES[current.roleKey],w=current.work;
   '<p class="author">'+escC(w.author)+"</p>"+
   '<p class="catch2">'+escC(w.catch)+"</p>"+
   '<p class="desc">'+escC(w.desc)+"</p>"+
-  '<div class="tags">'+tags+"</div></div></div>"+
+  '<div class="tags">'+tags+"</div></div></div>"+buyHTML+
   '<div class="work-btns"><a class="note-btn" id="ccNote" href="'+escC(w.note)+'" target="_blank" rel="noopener">noteの紹介記事を読む</a>'
   '<button class="ghost-btn" type="button" id="ccWant" aria-pressed="false">読みたいリストに追加</button>'+
-  '<button class="again-btn" type="button" id="againBtn">もう一度振る</button></div>'
-  +buyHTML+"</div>";
+  '<button class="again-btn" type="button" id="againBtn">もう一度振る</button></div></div>';
  resultEl.className="result show";
  resultEl.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
  trackC("chinchiro_complete",{role:current.roleKey,fortune:r.fortune,
