@@ -143,14 +143,8 @@ footer .links{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .chinchiro .status{margin-top:12px}
 .chinchiro .hint{margin-top:10px}
 .chinchiro .pr-note{margin-top:14px;text-align:left}
-.chinchiro .buy-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
 @media(max-width:640px){.chinchiro .stage{aspect-ratio:1/1}.chinchiro .status{font-size:16px}.chinchiro .work-flex{flex-direction:column}.chinchiro .work-thumb{width:100%;max-width:none}.chinchiro{padding:22px 12px 16px}}
 @media(prefers-reduced-motion:reduce){.chinchiro .result.show{animation:none}.chinchiro .glow,.chinchiro .cho-daikichi{transition:none}}
 
 
-.chinchiro .buy-box{margin-top:18px;background:#f7efdc;border:1px solid #d9c69a;border-radius:16px;padding:16px}
-.chinchiro .buy-title{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;font-weight:800;color:#2c4f39;font-size:18px;margin:0}
-.chinchiro .buy-box .pr-note{margin-top:4px}
-.chinchiro .buy-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;background:linear-gradient(180deg,#b98a3e,#966d27);color:#fffdf7;text-decoration:none;border:1px solid #7a5c28;border-radius:999px;padding:12px 24px;font-weight:900;font-size:15px;box-shadow:0 5px 14px rgba(122,92,40,.28)}
-.chinchiro .buy-btn:first-child{background:linear-gradient(180deg,#2c5f47,#1e4634);border-color:#16382a}
-@media(max-width:640px){.chinchiro .buy-btn{flex:1 1 100%}}
+.chinchiro .cc-main{display:flex;width:100%;box-sizing:border-box;margin-top:16px}
