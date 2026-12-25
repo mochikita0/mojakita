@@ -118,6 +118,15 @@
    "workIds": [
     "work-012"
    ]
+  },
+  {
+   "id": "creator-014",
+   "name": "南勝久",
+   "role": "漫画",
+   "slug": null,
+   "workIds": [
+    "work-016"
+   ]
   }
  ]
 }
