@@ -148,3 +148,6 @@ footer .links{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 
 
 .chinchiro .cc-main{display:flex;width:100%;box-sizing:border-box;margin-top:16px}
+/* チンチロ結果のアフィボタン: 結果枠の中に枠を作らない（枠線なし・淡い面のみ） */
+.chinchiro .buy .buy-link{border:0;background:#f3ead6;color:#2f4a34;border-radius:14px;min-height:48px}
+.chinchiro .buy .buy-link:hover,.chinchiro .buy .buy-link:focus-visible{background:#e9dcbc}
