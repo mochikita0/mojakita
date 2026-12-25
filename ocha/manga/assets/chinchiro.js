@@ -380,7 +380,7 @@ function stepPhysics(t,dt,stats){
   /* 器の曲面に沿う重力: 壁を転がり上がると中央へ戻される */
   if(grounded&&r>0.01){
    var slope=bowlSlope(r);
-   var ar=-GRAV*slope/(1+slope*slope)*(PHYS.slopeBase+PHYS.slopeDamp*u2)-(r>0.36?(PHYS.radialBase+12*u2)*(r-0.36):0);
+   var ar=-GRAV*slope/(1+slope*slope)*(PHYS.slopeBase+PHYS.slopeDamp*u2)-(r>0.30?(PHYS.radialBase+36*u2*u2)*(r-0.30):0);
    d.vx+=(d.x/r)*ar*dt;d.vz+=(d.z/r)*ar*dt}
   d.vy-=GRAV*dt;
   d.x+=d.vx*dt;d.z+=d.vz*dt;d.y+=d.vy*dt;
@@ -475,7 +475,7 @@ function stepPhysics(t,dt,stats){
   var speedF=Math.hypot(d.vx,d.vz);
   var late=t>d.stopT+0.22,veryLate=t>d.stopT+0.40;
   var speedLim=veryLate?0.40:(late?0.34:0.17);
-  var rLim=veryLate?0.62:(late?0.54:0.48);
+  var rLim=veryLate?0.46:(late?0.42:0.40);
   var errLim=veryLate?0.12:(late?0.09:0.06);
   if(t>d.stopT-0.03&&grounded&&speedF<speedLim&&errAngle(d)<errLim&&
      wm<0.65&&Math.hypot(d.x,d.z)<rLim){
@@ -533,10 +533,11 @@ function allStopped(){return dice.every(function(d){return d.stopped})}
 function simulateToEnd(fromT){
  var t=fromT||0,dt=1/240,guard=0;
  simSilent=true;
- while(t<4.0&&guard<4000){
+ while(t<7.0&&guard<12000){
   stepPhysics(t,dt,null);t+=dt;guard++;
   if(allStopped())break}
  simSilent=false;
+ dice.forEach(function(d){if(!d.stopped){d.y=groundY(d.x,d.z);d.vx=d.vz=d.vy=0;d.wx=d.wy=d.wz=0;d.stopped=true}});
  syncMeshes();renderOnce();
  return t}
 function startRollInternal(forced){
@@ -564,7 +565,8 @@ function startRollInternal(forced){
    if(allStopped())break}
   syncMeshes();renderOnce();
   if(skipFlag){simulateToEnd(simT);finishRoll(false,true);return}
-  if(allStopped()||t>=3.8){finishRoll(false,false);return}
+  if(allStopped()){finishRoll(false,false);return}
+  if(t>=3.8){simulateToEnd(simT);finishRoll(false,false);return}
   requestAnimationFrame(frame)}
  requestAnimationFrame(frame)}
 function finishRoll(instant,skipped){
@@ -660,7 +662,7 @@ function showResult(){var r=ROLES[current.roleKey],w=current.work;
   '<button class="again-btn" type="button" id="againBtn">もう一度振る</button></div>'
   +buyHTML+"</div>";
  resultEl.className="result show";
- setTimeout(function(){resultEl.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"})},1400);
+ resultEl.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
  trackC("chinchiro_complete",{role:current.roleKey,fortune:r.fortune,
   dice:current.values.join("-"),work_id:w.id,work_no:w.no,work_title:w.title});
  trackC("chinchiro_role",{role:current.roleKey,fortune:r.fortune});
