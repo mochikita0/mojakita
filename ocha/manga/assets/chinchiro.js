@@ -660,7 +660,7 @@ function showResult(){var r=ROLES[current.roleKey],w=current.work;
   '<button class="again-btn" type="button" id="againBtn">もう一度振る</button></div>'
   +buyHTML+"</div>";
  resultEl.className="result show";
- setTimeout(function(){resultEl.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"})},650);
+ setTimeout(function(){resultEl.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"})},1400);
  trackC("chinchiro_complete",{role:current.roleKey,fortune:r.fortune,
   dice:current.values.join("-"),work_id:w.id,work_no:w.no,work_title:w.title});
  trackC("chinchiro_role",{role:current.roleKey,fortune:r.fortune});
