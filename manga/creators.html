@@ -9,4 +9,4 @@ Promise.all(['data/creators.json','data/works.json'].map(u=>fetch(u).then(r=>r.j
 const byId=id=>w.works.find(x=>x.id===id);
 document.getElementById('list').innerHTML=c.creators.map(cr=>`<div class="panel" style="margin-bottom:12px"><h3>${cr.name}</h3>`+
 cr.workIds.map(id=>{const x=byId(id);return x?`<p><a href="${x.note}" target="_blank" rel="noopener">${x.title}</a>　${x.catch}</p>`:''}).join('')+'</div>').join('');});
-</script><footer><p><a href="privacy.html">プライバシーポリシー</a></p></footer></div></body></html>
+</script><footer><p><a href="privacy">プライバシーポリシー</a></p></footer></div></body></html>
