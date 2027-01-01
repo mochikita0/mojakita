@@ -1,4 +1,9 @@
 import { OGP_JPEG_BASE64 } from "./ogp-image-01.js";
+import {
+  FAVICON_16_PNG_BASE64,
+  FAVICON_32_PNG_BASE64,
+  APPLE_TOUCH_ICON_PNG_BASE64,
+} from "./favicon-image-01.js";
 
 // Google Tag Manager (container ID: GTM-KRJRRK57) — installed site-wide via this Worker.
 // GA4 is measured through GTM only; no direct GA tag (avoids double counting).
@@ -57,10 +62,38 @@ function ogpImageResponse() {
   );
 }
 
+const FAVICON_ROUTES = {
+  "/assets/favicon-16-01.png": FAVICON_16_PNG_BASE64,
+  "/assets/favicon-32-01.png": FAVICON_32_PNG_BASE64,
+  "/assets/apple-touch-icon-01.png": APPLE_TOUCH_ICON_PNG_BASE64,
+  "/favicon.ico": FAVICON_32_PNG_BASE64,
+};
+const faviconBytesCache = {};
+function faviconResponse(pathname) {
+  if (!faviconBytesCache[pathname]) {
+    const binary = atob(FAVICON_ROUTES[pathname]);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    faviconBytesCache[pathname] = bytes;
+  }
+  return withSecurityHeaders(
+    new Response(faviconBytesCache[pathname], {
+      headers: {
+        "Content-Type": "image/png",
+        "Cache-Control": "public, max-age=86400",
+      },
+    })
+  );
+}
+
 export default {
   async fetch(request, env) {
-    if (new URL(request.url).pathname === "/assets/ogp-mojakita-01.jpg") {
+    const pathname = new URL(request.url).pathname;
+    if (pathname === "/assets/ogp-mojakita-01.jpg") {
       return ogpImageResponse();
+    }
+    if (FAVICON_ROUTES[pathname]) {
+      return faviconResponse(pathname);
     }
     const response = await env.ASSETS.fetch(request);
     const contentType = response.headers.get("content-type") || "";
