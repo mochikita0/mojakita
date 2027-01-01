@@ -1,13 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://mojakita.com/</loc></url>
+<url><loc>https://mojakita.com/kita/</loc></url>
+<url><loc>https://mojakita.com/kita/brands/</loc></url>
+<url><loc>https://mojakita.com/kita/brands/the-north-face/</loc></url>
+<url><loc>https://mojakita.com/kita/brands/the-north-face/history/</loc></url>
+<url><loc>https://mojakita.com/kita/features/tnf-down-jackets/</loc></url>
+<url><loc>https://mojakita.com/kita/items/nd92551/</loc></url>
+<url><loc>https://mojakita.com/kita/items/nd92652/</loc></url>
+<url><loc>https://mojakita.com/kita/items/nd92555/</loc></url>
+<url><loc>https://mojakita.com/kita/items/nd92549/</loc></url>
 <url><loc>https://mojakita.com/panchan/</loc></url>
 <url><loc>https://mojakita.com/panchan/vol-01/</loc></url>
 <url><loc>https://mojakita.com/panchan/vol-02/</loc></url>
-<url><loc>https://mojakita.com/manga/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://mojakita.com/manga/</loc></url>
 <url><loc>https://mojakita.com/manga/creators</loc></url>
 <url><loc>https://mojakita.com/manga/privacy</loc></url>
-<url><loc>https://mojakita.com/ocha/manga/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://mojakita.com/ocha/manga/</loc></url>
 <url><loc>https://mojakita.com/ocha/manga/creators</loc></url>
 <url><loc>https://mojakita.com/ocha/manga/privacy</loc></url>
 </urlset>
