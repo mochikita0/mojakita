@@ -1,3 +1,5 @@
+import { OGP_JPEG_BASE64 } from "./ogp-image-01.js";
+
 // Google Tag Manager (container ID: GTM-KRJRRK57) — installed site-wide via this Worker.
 // GA4 is measured through GTM only; no direct GA tag (avoids double counting).
 const GOOGLE_TAG = `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KRJRRK57');</script>`;
@@ -38,8 +40,28 @@ function withSecurityHeaders(response) {
   return secured;
 }
 
+let ogpJpegBytes = null;
+function ogpImageResponse() {
+  if (!ogpJpegBytes) {
+    const binary = atob(OGP_JPEG_BASE64);
+    ogpJpegBytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) ogpJpegBytes[i] = binary.charCodeAt(i);
+  }
+  return withSecurityHeaders(
+    new Response(ogpJpegBytes, {
+      headers: {
+        "Content-Type": "image/jpeg",
+        "Cache-Control": "public, max-age=86400",
+      },
+    })
+  );
+}
+
 export default {
   async fetch(request, env) {
+    if (new URL(request.url).pathname === "/assets/ogp-mojakita-01.jpg") {
+      return ogpImageResponse();
+    }
     const response = await env.ASSETS.fetch(request);
     const contentType = response.headers.get("content-type") || "";
     if (!contentType.includes("text/html")) {
