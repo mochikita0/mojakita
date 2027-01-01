@@ -6,6 +6,18 @@
 <meta property="og:title" content="MOJAKITA｜好きなものと、暮らす。"><meta property="og:type" content="website">
 <meta property="og:url" content="https://mojakita.com/"><meta name="twitter:card" content="summary"><meta property="og:description" content="MOJAKITAは、北海道発のライフスタイルメディア。大人の普段着からアウトドアの名品まで、ブランドの歴史や商品比較を通して、もの選びの楽しさをお届けします。">
 <link rel="stylesheet" href="assets/style-09.css">
+<style>
+/* FEATUREカード: 4商品の見かけサイズ統一＋右欄罫線 (production-04) */
+.feature-band-img.quad .qcell{display:block;overflow:hidden;background:#fff;aspect-ratio:4/5}
+.feature-band-img.quad .qcell img{width:100%;height:100%;aspect-ratio:auto;padding:0;object-fit:contain}
+.feature-band-img.quad .q1 img{transform:scale(.86)}
+.feature-band-img.quad .q2 img{transform:scale(1.14)}
+.feature-band-img.quad .q3 img{transform:scale(1.12)}
+.feature-band-img.quad .q4 img{transform:scale(1.24)}
+.feature-band-body{position:relative;border-left:1px solid #e2dac9}
+.feature-band-body::after{content:"";position:absolute;left:32px;right:32px;top:50%;border-top:1px solid #e2dac9}
+@media(max-width:900px){.feature-band-body{border-left:0;border-top:1px solid #e2dac9}.feature-band-body::after{display:none}}
+</style>
 </head><body><header class="site overlay"><a class="logo" href="./" aria-label="MOJAKITA トップ"><svg viewBox="0 0 520 80" role="img" aria-label="MOJAKITA"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="square"><path d="M4 62 H76"/><path d="M13 62 L41 13 L67 62"/></g><circle cx="54" cy="8" r="7" fill="currentColor"/><text x="104" y="58" font-family="Helvetica Neue,Arial,sans-serif" font-size="52" letter-spacing="16" fill="currentColor">MOJAKITA</text></svg></a>
 <nav class="main" id="nav"><a href="./">TOP</a><a href="kita/">KITA CLOSET</a><a href="kita/brands/">ブランドから探す</a><a href="kita/#items">アイテムから探す</a><a href="kita/features/tnf-down-jackets/">比較・特集</a><a href="/panchan/">ぱんちゃんの4コマ</a><a href="./#about">ABOUT</a></nav>
 <button class="burger" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="メニュー">☰</button></header>
@@ -20,7 +32,7 @@
 <main class="wide">
 <section><p class="kicker">FEATURE</p><h2 class="sec">最新の比較特集</h2>
 <a class="feature-band" href="kita/features/tnf-down-jackets/">
-<span class="feature-band-img quad"><img loading="lazy" decoding="async" data-img="ND92551-FK-01.jpg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="THE NORTH FACE バルトロライトジャケット ND92551 商品写真（FK）"><img loading="lazy" decoding="async" data-img="ND92652-SA-01.jpg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="THE NORTH FACE バルトロスリークライトジャケット ND92652 商品写真（SA）"><img loading="lazy" decoding="async" data-img="ND92555-K-01.jpg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="THE NORTH FACE ヌプシジャケット ND92555 商品写真（K）"><img loading="lazy" decoding="async" data-img="ND92549-K-01.jpg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="THE NORTH FACE マウンテンダウンジャケット ND92549 商品写真（K）"></span>
+<span class="feature-band-img quad"><span class="qcell q1"><img loading="lazy" decoding="async" data-img="ND92551-FK-01.jpg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="THE NORTH FACE バルトロライトジャケット ND92551 商品写真（FK）"></span><span class="qcell q2"><img loading="lazy" decoding="async" data-img="ND92652-SA-01.jpg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="THE NORTH FACE バルトロスリークライトジャケット ND92652 商品写真（SA）"></span><span class="qcell q3"><img loading="lazy" decoding="async" data-img="ND92555-K-01.jpg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="THE NORTH FACE ヌプシジャケット ND92555 商品写真（K）"></span><span class="qcell q4"><img loading="lazy" decoding="async" data-img="ND92549-K-01.jpg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="THE NORTH FACE マウンテンダウンジャケット ND92549 商品写真（K）"></span></span>
 <span class="feature-band-body"><span class="num">FEATURE ｜ <span class="en-name">THE NORTH FACE</span></span>
 <strong>ノースフェイスのダウン4モデル徹底比較</strong>
 <span>バルトロ・ヌプシ・マウンテンダウンの違い。価格、重量、防水・防風・はっ水を比べます。</span>
