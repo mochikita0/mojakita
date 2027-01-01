@@ -9,13 +9,13 @@
 </head><body><header class="site overlay"><a class="logo" href="./" aria-label="MOJAKITA トップ"><svg viewBox="0 0 520 80" role="img" aria-label="MOJAKITA"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="square"><path d="M4 62 H76"/><path d="M13 62 L41 13 L67 62"/></g><circle cx="54" cy="8" r="7" fill="currentColor"/><text x="104" y="58" font-family="Helvetica Neue,Arial,sans-serif" font-size="52" letter-spacing="16" fill="currentColor">MOJAKITA</text></svg></a>
 <nav class="main" id="nav"><a href="./">TOP</a><a href="kita/">KITA CLOSET</a><a href="kita/brands/">ブランドから探す</a><a href="kita/#items">アイテムから探す</a><a href="kita/features/tnf-down-jackets/">比較・特集</a><a href="/panchan/">ぱんちゃんの4コマ</a><a href="./#about">ABOUT</a></nav>
 <button class="burger" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="メニュー">☰</button></header>
-<div class="hero-slider" id="hero" aria-roledescription="carousel" aria-label="北海道の四季">
-<div class="slide" data-season="spring"><img data-img="hero-spring-08.webp" data-src="data:," alt="残雪の山と新緑の中、ベージュのマウンテンパーカーでトレイルを歩く男性" width="1600" height="750"></div>
-<div class="slide" data-season="summer"><img data-img="hero-summer-08.webp" data-src="data:," alt="白樺と青い湖のほとりで、アウトドアチェアに座りコーヒーを楽しむ男性" width="1600" height="750"></div>
-<div class="slide" data-season="autumn"><img data-img="hero-autumn-08.webp" data-src="data:," alt="紅葉の森林トレイルを、オリーブのフリースとバックパックで歩く男性" width="1600" height="750"></div>
-<div class="slide" data-season="winter"><img data-img="hero-winter-08.webp" data-src="data:," alt="雪山を望むオレンジのジャケットの後ろ姿" width="1600" height="750"></div>
+<div class="hero-slider" id="hero" aria-roledescription="carousel" aria-label="冬の北海道">
+<div class="slide"><img data-img="hero-winter-01-02.webp" data-img-sp="hero-winter-01-sp-02.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="雪山を背景にオリーブのダウンジャケットとキャップでうつむいて立つ男性、顔は影の中" width="2400" height="1350" fetchpriority="high"></div>
+<div class="slide"><img data-img="hero-winter-02-02.webp" data-img-sp="hero-winter-02-sp-02.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="夕暮れの白樺林で黒いダウンジャケットとレンガ色のニットキャップを着て森を見る男性の後ろ姿" width="2400" height="1350" loading="lazy" decoding="async"></div>
+<div class="slide"><img data-img="hero-winter-03-02.webp" data-img-sp="hero-winter-03-sp-02.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="雪原の逆光の中を歩く2人のシルエットと長い影" width="2400" height="1350" loading="lazy" decoding="async"></div>
+<div class="slide"><img data-img="hero-winter-04-02.webp" data-img-sp="hero-winter-04-sp-02.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="雪の岩肌を背景にしたネイビーのダウンジャケットとフードの後ろ姿と質感" width="2400" height="1350" loading="lazy" decoding="async"></div>
 <div class="hero-copy"><h1>好きなものと、暮らす。</h1><p>大人の普段着から、アウトドアの名品まで。<br>北海道から、もの選びの楽しさを。</p></div>
-<div class="indicator"><button id="prev" aria-label="前の写真">←</button><span id="cur">04</span><span class="bar"><i id="barfill"></i></span><span>04</span><button id="pause" aria-label="一時停止">Ⅱ</button><button id="next" aria-label="次の写真">→</button></div>
+<div class="indicator"><button id="prev" aria-label="前の写真">←</button><span id="cur">01</span><span class="bar"><i id="barfill"></i></span><span>04</span><button id="pause" aria-label="一時停止">Ⅱ</button><button id="next" aria-label="次の写真">→</button></div>
 </div>
 <main class="wide">
 <section><p class="kicker">FEATURE</p><h2 class="sec">最新の比較特集</h2>
@@ -70,17 +70,21 @@
 </div>
 </section>
 </main>
-<script src="assets/hero-01.js"></script><script src="assets/images-01.js"></script><script>
+<script src="assets/hero-winter-02.js"></script><script src="assets/images-01.js"></script><script>
 const hd=document.querySelector('header.site');addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>40),{passive:true});
 const slides=[...document.querySelectorAll('.slide')];
-const month=Number(new Intl.DateTimeFormat('en-US',{month:'numeric',timeZone:'Asia/Tokyo'}).format(new Date()));
-let i=(month>=3&&month<=5)?0:(month>=6&&month<=8)?1:(month>=9&&month<=11)?2:3;
+let i=Math.min(3,Math.max(0,(parseInt(new URLSearchParams(location.search).get('slide')||'1')-1)||0));
 let timer=null,paused=location.search.includes('still');
 const cur=document.getElementById('cur'),fill=document.getElementById('barfill');
-function load(k){const im=slides[k].querySelector('img');if(im&&window.MOJAKITA_IMAGES&&im.dataset.img)im.src=window.MOJAKITA_IMAGES[im.dataset.img]}
-load(i);slides[i].querySelector('img').fetchPriority='high';
+function load(k){const im=slides[k].querySelector('img');if(!im||!window.MOJAKITA_IMAGES)return;
+ const key=(matchMedia('(max-width:640px)').matches&&im.dataset.imgSp)?im.dataset.imgSp:im.dataset.img;
+ if(key&&window.MOJAKITA_IMAGES[key])im.src=window.MOJAKITA_IMAGES[key]}
+load(i);
 addEventListener('load',()=>{let n=0;const rest=slides.map((_,k)=>k).filter(k=>k!==i);
  const step=()=>{if(n<rest.length){load(rest[n++]);setTimeout(step,400)}};setTimeout(step,600)});
+let mq=matchMedia('(max-width:640px)').matches;
+addEventListener('resize',()=>{const now=matchMedia('(max-width:640px)').matches;
+ if(now!==mq){mq=now;slides.forEach((_,k)=>load(k))}},{passive:true});
 function show(n){i=(n+slides.length)%slides.length;load(i);
  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
  cur.textContent=String(i+1).padStart(2,'0');fill.style.width=((i+1)/slides.length*100)+'%'}
